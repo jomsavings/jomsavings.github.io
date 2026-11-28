@@ -1,0 +1,28 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>JomSavings 一起省</title><meta name=description content="Find the product from our Reels: type its code.">
+<meta name=robots content="noindex"><style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f6f4;color:#1b1b1b}
+header{position:sticky;top:0;z-index:2;background:#fff;padding:14px 14px 12px;box-shadow:0 1px 0 #e6e6e2}
+h1{font-size:19px;margin:0 0 2px}.sub{color:#6b6b66;font-size:13px;margin:0 0 10px}
+input{width:100%;font-size:20px;padding:13px 14px;border:2px solid #d8d8d2;border-radius:12px;outline:none;background:#fafaf8}
+input:focus{border-color:#1b1b1b;background:#fff}main{padding:12px;max-width:720px;margin:0 auto}
+.c{display:flex;gap:12px;background:#fff;border-radius:14px;padding:10px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.c img{width:92px;height:92px;object-fit:cover;border-radius:10px;background:#eee;flex:none}.b{flex:1;min-width:0}
+.code{display:inline-block;font-weight:700;font-size:13px;background:#1b1b1b;color:#fff;border-radius:6px;padding:2px 7px;margin-right:6px}
+.new{font-size:11px;color:#b5338a;font-weight:600}.n{font-size:14px;margin:5px 0 8px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.l{display:flex;flex-wrap:wrap;gap:6px}.l a{flex:1 1 auto;text-align:center;text-decoration:none;font-size:14px;font-weight:600;padding:9px 8px;border-radius:9px;white-space:nowrap}
+.tt{background:#1b1b1b;color:#fff}.sp{background:#ee4d2d;color:#fff}.lz{background:#1a5fd6;color:#fff}
+.none{text-align:center;color:#6b6b66;padding:30px 10px}footer{text-align:center;color:#8a8a84;font-size:12px;padding:10px 14px 30px}
+</style></head><body><header><h1>JomSavings 一起省</h1><p class=sub>Type the code from the Reel (e.g. 324) or a product name</p>
+<input id=q type=search inputmode=search autocomplete=off placeholder="🔍 Code (e.g. 324) or product name" aria-label="Search by code or name"></header>
+<main id=m></main><footer>Affiliate links: we may earn a small commission at no extra cost to you. · Updated 2026-11-29</footer>
+<script>const D=[{"c":"P484","n":"Grace and Glow Dry Shampoo Instant Hair Refresh","i":"img/P484.jpg","l":[["🖤 TikTok Shop","tt","https://vt.tiktok.com/ZS9Pn9dma7vRE-1yBTO/"],["🧡 Shopee","sp","https://s.shopee.com.my/60TVzOEldl"]],"g":0}];const m=document.getElementById('m'),q=document.getElementById('q');
+const e=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function card(p){return `<div class=c>${p.i?`<img loading=lazy src="${p.i}" alt="">`:'<img alt="">'}<div class=b><span class=code>${p.c}</span>${p.g?'<span class=new>● on Instagram</span>':''}
+<div class=n>${e(p.n)}</div><div class=l>${p.l.map(([t,k,u])=>`<a class=${k} href="${e(u)}" target=_blank rel="nofollow sponsored noopener">${t}</a>`).join('')}</div></div></div>`}
+function show(){const s=q.value.trim().toLowerCase();let r=D;
+ if(s){const num=(s.match(/^p?\s*0*(\d+)$/)||[])[1];
+  if(num)r=D.filter(p=>p.c.slice(1).replace(/^0+/,'')===num);
+  if(!num||!r.length){const w=s.replace(/^p(?=\d)/,'').split(/\s+/);r=D.filter(p=>{const t=(p.c+' '+p.n).toLowerCase();return w.every(x=>t.includes(x))})}}
+ m.innerHTML=r.length?r.slice(0,s?100:60).map(card).join('')+(!s&&r.length>60?'<p class=none>Type a code or name to find more…</p>':''):'<p class=none>No product found. Check the code in the Reel caption.</p>'}
+q.oninput=show;const h=decodeURIComponent(location.hash.slice(1));if(h){q.value=h}show();</script></body></html>
