@@ -33,5 +33,8 @@ function show(){const s=q.value.trim().toLowerCase(),L=cat?D.filter(p=>p.k===cat
  m.innerHTML=r.length?note+r.slice(0,s?100:60).map(card).join('')+(!s&&r.length>60?'<p class=none>Type a code or name to find more…</p>':''):'<p class=none>No product found. Check the code in the Reel caption.</p>'}
 kn.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;cat=b.dataset.k;chips();show();hash();scrollTo(0,0)};
 q.oninput=()=>{show();hash()};
+// Android: in-app browsers (IG/FB/Threads) never hand https links to apps, so ask Android to open the TikTok app (trill = SEA build); no app -> the web link
+m.onclick=ev=>{const a=ev.target.closest('a.tt');if(!a||!/Android/i.test(navigator.userAgent)||!a.href.startsWith('https://'))return;
+ ev.preventDefault();location.href='intent://'+a.href.slice(8)+'#Intent;scheme=https;package=com.ss.android.ugc.trill;S.browser_fallback_url='+encodeURIComponent(a.href)+';end'};
 const h=location.hash.slice(1);if(h.includes('=')){const P=new URLSearchParams(h);const c=P.get('c')||'';if(K.some(x=>x[0]===c))cat=c;q.value=P.get('q')||''}else if(h){q.value=decodeURIComponent(h)}
 chips();show();</script></body></html>
