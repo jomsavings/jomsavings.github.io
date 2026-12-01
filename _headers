@@ -1,0 +1,4 @@
+/img/*
+  Cache-Control: public, max-age=604800
+/catalogue.json
+  Cache-Control: public, max-age=0, must-revalidate
